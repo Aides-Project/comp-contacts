@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "contacts",
+  "name": "Contacts",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.1",
+  "description": "Find people and organizations in a selected Mac address book. Review duplicates and changes before saving.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "connectors": [
+    { "id": "contacts", "name": "Mac Contacts", "entry": "connector/contacts.json" }
   ]
 }

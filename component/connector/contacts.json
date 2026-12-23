@@ -1,0 +1,249 @@
+{
+  "resources": [{"id": "apple", "type": "resource"}],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Search Contacts by name or organization",
+      "description": "Search one chosen address book. Show matches and ask the user to choose one record. Never choose by name alone or merge records. Use next only when hasMore is true.",
+      "keywords": ["find contacts", "company", "查找联系人", "通讯录", "姓名", "组织"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "minLength": 1, "maxLength": 128},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 128},
+                "name": {"type": "string", "minLength": 1, "maxLength": 1024},
+                "givenName": {"type": "string", "maxLength": 510},
+                "familyName": {"type": "string", "maxLength": 510},
+                "organization": {"type": "string", "maxLength": 510}
+              },
+              "required": ["id", "name", "givenName", "familyName", "organization"],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10050}
+        },
+        "required": ["items", "hasMore", "next"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.contacts"}, "action": "read"}
+    },
+    {
+      "id": "get",
+      "name": "View selected contact details",
+      "description": "Use the selected record ID and request only name, phone or email. Ask which number or address to use. Use the host handoff for one chosen email and review the destination separately.",
+      "keywords": ["contact details", "phone number", "email address", "联系人详情", "电话", "邮箱"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "field": {"type": "string", "enum": ["name", "phone", "email"]},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+        },
+        "required": ["id", "field"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 128},
+                "label": {"type": "string", "maxLength": 256},
+                "value": {"type": "string", "maxLength": 512}
+              },
+              "required": ["id", "label", "value"],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10050},
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 128},
+              "name": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "givenName": {"type": "string", "maxLength": 510},
+              "familyName": {"type": "string", "maxLength": 510},
+              "organization": {"type": "string", "maxLength": 510}
+            },
+            "required": ["id", "name", "givenName", "familyName", "organization"],
+            "additionalProperties": false
+          },
+          "field": {"type": "string", "enum": ["name", "phone", "email"]},
+          "revision": {"type": "string", "minLength": 1, "maxLength": 128}
+        },
+        "required": ["items", "hasMore", "next", "contact", "field", "revision"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.contacts"}, "action": "read"}
+    },
+    {
+      "id": "duplicates",
+      "name": "Check for duplicate contacts",
+      "description": "Supply a name or organization and any proposed phone or email. Review all matching candidates before creation. Changing the draft requires a new check.",
+      "keywords": ["duplicate contacts", "重复联系人", "查重"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "givenName": {"type": "string", "maxLength": 128},
+          "familyName": {"type": "string", "maxLength": 128},
+          "organization": {"type": "string", "maxLength": 256},
+          "email": {"type": "string", "maxLength": 254},
+          "phone": {"type": "string", "maxLength": 64},
+          "offset": {"type": "integer", "minimum": 0, "maximum": 10000},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+        },
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {"type": "string", "minLength": 1, "maxLength": 128},
+                "name": {"type": "string", "minLength": 1, "maxLength": 1024},
+                "givenName": {"type": "string", "maxLength": 510},
+                "familyName": {"type": "string", "maxLength": 510},
+                "organization": {"type": "string", "maxLength": 510}
+              },
+              "required": ["id", "name", "givenName", "familyName", "organization"],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          },
+          "hasMore": {"type": "boolean"},
+          "next": {"type": "integer", "minimum": 0, "maximum": 10050},
+          "review": {"type": "string", "minLength": 1, "maxLength": 128},
+          "hasDuplicates": {"type": "boolean"}
+        },
+        "required": ["items", "hasMore", "next", "review", "hasDuplicates"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.contacts"}, "action": "read"}
+    },
+    {
+      "id": "create",
+      "name": "Create a contact",
+      "description": "Use the exact checked draft and review from duplicates. Set separate only after explicit confirmation to create another record despite a match. Confirm the chosen address book and fields before writing.",
+      "keywords": ["new contact", "add contact", "新建联系人", "添加联系人"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "givenName": {"type": "string", "maxLength": 128},
+          "familyName": {"type": "string", "maxLength": 128},
+          "organization": {"type": "string", "maxLength": 256},
+          "email": {"type": "string", "maxLength": 254},
+          "phone": {"type": "string", "maxLength": 64},
+          "review": {"type": "string", "minLength": 1, "maxLength": 128},
+          "separate": {"type": "boolean"}
+        },
+        "required": ["review"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 128},
+              "name": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "givenName": {"type": "string", "maxLength": 510},
+              "familyName": {"type": "string", "maxLength": 510},
+              "organization": {"type": "string", "maxLength": 510}
+            },
+            "required": ["id", "name", "givenName", "familyName", "organization"],
+            "additionalProperties": false
+          },
+          "verified": {"type": "boolean", "enum": [true]}
+        },
+        "required": ["contact", "verified"],
+        "additionalProperties": false
+      },
+      "effects": ["create", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.contacts"}, "action": "create"}
+    },
+    {
+      "id": "update",
+      "name": "Update a selected contact",
+      "description": "Use id, selectedName and revision from get for that field. For name supply only changed name or organization fields. For phone or email supply value. To replace one entry include its selected entry ID and previous value. Omit both only to append. Never delete or merge.",
+      "keywords": ["edit contact", "change phone", "修改联系人", "更新联系人", "更换号码"],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 128},
+          "selectedName": {"type": "string", "minLength": 1, "maxLength": 1024},
+          "field": {"type": "string", "enum": ["name", "phone", "email"]},
+          "revision": {"type": "string", "minLength": 1, "maxLength": 128},
+          "entry": {"type": "string", "minLength": 1, "maxLength": 128},
+          "previous": {"type": "string", "minLength": 1, "maxLength": 512},
+          "value": {"type": "string", "minLength": 1, "maxLength": 254},
+          "givenName": {"type": "string", "maxLength": 128},
+          "familyName": {"type": "string", "maxLength": 128},
+          "organization": {"type": "string", "maxLength": 256}
+        },
+        "required": ["id", "selectedName", "field", "revision"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "minLength": 1, "maxLength": 128},
+              "name": {"type": "string", "minLength": 1, "maxLength": 1024},
+              "givenName": {"type": "string", "maxLength": 510},
+              "familyName": {"type": "string", "maxLength": 510},
+              "organization": {"type": "string", "maxLength": 510}
+            },
+            "required": ["id", "name", "givenName", "familyName", "organization"],
+            "additionalProperties": false
+          },
+          "verified": {"type": "boolean", "enum": [true]}
+        },
+        "required": ["contact", "verified"],
+        "additionalProperties": false
+      },
+      "effects": ["update", "outbound"],
+      "resources": ["apple"],
+      "availability": ["view", "agent"],
+      "execution": {"adapter": "host", "capability": "apple", "version": 1, "profile": {"id": "apple.contacts"}, "action": "update"}
+    }
+  ]
+}
