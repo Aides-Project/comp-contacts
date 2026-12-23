@@ -8,5 +8,8 @@
   "license": "MIT",
   "connectors": [
     { "id": "contacts", "name": "Mac Contacts", "entry": "connector/contacts.json" }
+  ],
+  "views": [
+    { "id": "contacts", "name": "Contacts", "entry": "views/contacts.json", "requires": ["connector:contacts"] }
   ]
 }

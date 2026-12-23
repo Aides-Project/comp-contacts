@@ -58,7 +58,7 @@ test('Lists and receipts cannot project phone numbers, email addresses or notes'
 
 test('Reject broader callers, device overrides, missing effects and old hosts at package time', t => {
   const {dir,run} = project(t, runtime)
-  const path = join(dir, component.connectors[0].entry)
+  const path = join(dir, 'component', component.connectors[0].entry)
   for (const change of [
     ops => ops.search.availability.push('automation'),
     ops => ops.get.input.properties.targetDeviceID = {type:'string'},
@@ -69,9 +69,9 @@ test('Reject broader callers, device overrides, missing effects and old hosts at
     const copy = structuredClone(connector)
     change(Object.fromEntries(copy.operations.map(op => [op.id, op])))
     writeFileSync(path, JSON.stringify(copy))
-    assert.match(run(['package','.'], 1).field, /^connector\/contacts.json#\/operations\//)
+    assert.match(run(['package'], 1).field, /^connector\/contacts.json#\/operations\//)
   }
   writeFileSync(path, JSON.stringify(connector))
-  writeFileSync(join(dir,'component.json'), JSON.stringify({...component, minAidesVersion:'0.8.0'}))
-  assert.equal(run(['package','.'], 1).code, 'version')
+  writeFileSync(join(dir,'component/component.json'), JSON.stringify({...component, minAidesVersion:'0.8.0'}))
+  assert.equal(run(['package'], 1).code, 'version')
 })

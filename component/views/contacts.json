@@ -1,0 +1,107 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.contacts.name",
+  "accessibility": "@l10n:contacts.accessibility",
+  "emptyState": "@l10n:ui.contacts.noMatches",
+  "errorState": "@l10n:contacts.error",
+  "state": {
+    "query": "", "offset": 0, "id": "", "field": "", "selectedName": "", "revision": "",
+    "givenName": "", "familyName": "", "organization": "", "email": "", "phone": "",
+    "separate": false, "value": "", "entry": "", "previous": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search", "name": "@l10n:ui.contacts.search", "operation": "search",
+      "input": {"query": "$state.query", "offset": "$state.offset"}
+    },
+    {
+      "id": "get", "name": "@l10n:ui.contacts.get", "operation": "get",
+      "input": {"id": "$state.id", "field": "$state.field", "offset": "$state.offset"}
+    },
+    {
+      "id": "duplicates", "name": "@l10n:ui.contacts.duplicates", "operation": "duplicates",
+      "input": {
+        "givenName": "$state.givenName", "familyName": "$state.familyName", "organization": "$state.organization",
+        "email": "$state.email", "phone": "$state.phone", "offset": "$state.offset"
+      }
+    },
+    {
+      "id": "create", "name": "@l10n:ui.contacts.create", "operation": "create",
+      "input": {
+        "givenName": "$state.givenName", "familyName": "$state.familyName", "organization": "$state.organization",
+        "email": "$state.email", "phone": "$state.phone", "review": "$result.review", "separate": "$state.separate"
+      }
+    },
+    {
+      "id": "separate", "name": "@l10n:ui.contacts.separate", "operation": "create",
+      "input": {
+        "givenName": "$state.givenName", "familyName": "$state.familyName", "organization": "$state.organization",
+        "email": "$state.email", "phone": "$state.phone", "review": "$result.review", "separate": true
+      }
+    },
+    {
+      "id": "rename", "name": "@l10n:ui.contacts.rename", "operation": "update",
+      "input": {
+        "id": "$state.id", "selectedName": "$state.selectedName", "revision": "$state.revision", "field": "name",
+        "givenName": "$state.givenName", "familyName": "$state.familyName", "organization": "$state.organization"
+      }
+    },
+    {
+      "id": "append", "name": "@l10n:ui.contacts.append", "operation": "update",
+      "input": {
+        "id": "$state.id", "selectedName": "$state.selectedName", "revision": "$state.revision",
+        "field": "$state.field", "value": "$state.value"
+      }
+    },
+    {
+      "id": "replace", "name": "@l10n:ui.contacts.replace", "operation": "update",
+      "input": {
+        "id": "$state.id", "selectedName": "$state.selectedName", "revision": "$state.revision",
+        "field": "$state.field", "value": "$state.value", "entry": "$state.entry", "previous": "$state.previous"
+      }
+    }
+  ],
+  "layout": [
+    {"type": "binding", "title": "@l10n:connector.contacts.name"},
+    {
+      "type": "form",
+      "children": [
+        {"type": "search", "id": "query", "title": "@l10n:ui.contacts.query", "action": "search", "required": true},
+        {
+          "type": "result", "action": "search", "itemsKey": "items", "fields": ["name", "organization"],
+          "columns": {
+            "name": {"label": "@l10n:ui.contacts.name"},
+            "organization": {"label": "@l10n:ui.contacts.organization"}
+          }
+        }
+      ]
+    },
+    {
+      "type": "sheet", "title": "@l10n:ui.contacts.newContact",
+      "children": [
+        {"type": "binding", "title": "@l10n:connector.contacts.name"},
+        {"type": "text", "text": "@l10n:contacts.createHint"},
+        {"type": "input", "id": "givenName", "title": "@l10n:ui.contacts.givenName"},
+        {"type": "input", "id": "familyName", "title": "@l10n:ui.contacts.familyName"},
+        {"type": "input", "id": "organization", "title": "@l10n:ui.contacts.organization"},
+        {"type": "input", "id": "email", "title": "@l10n:ui.contacts.email"},
+        {"type": "input", "id": "phone", "title": "@l10n:ui.contacts.phone"},
+        {"type": "button", "title": "@l10n:ui.contacts.duplicates", "action": "duplicates"},
+        {
+          "type": "result", "title": "@l10n:ui.contacts.matches", "action": "duplicates",
+          "itemsKey": "items", "fields": ["name", "organization"],
+          "columns": {
+            "name": {"label": "@l10n:ui.contacts.name"},
+            "organization": {"label": "@l10n:ui.contacts.organization"}
+          }
+        },
+        {"type": "button", "title": "@l10n:ui.contacts.create", "action": "create"},
+        {
+          "type": "result", "action": "create", "fields": ["verified"],
+          "columns": {"verified": {"label": "@l10n:ui.contacts.verified"}}
+        }
+      ]
+    }
+  ]
+}
