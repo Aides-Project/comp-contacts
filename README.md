@@ -1,20 +1,73 @@
 # Contacts
 
-Find people and organizations in one Mac address book, check for duplicates and review changes before saving. Contacts requires Aides 0.8.1 or later and Apple host capability version 1 on the client and server. Each binding targets a specific Mac and Contacts source.
+## Overview
 
-## Use Contacts
+Contacts helps you find a person or organization in one Mac address book.
+You choose which record to open and which details to read. Before saving a
+change, you can check for duplicates and review exactly what will change.
 
-1. Add Contacts to an Area and choose the target Mac and a single address book. Approve system access on that Mac when prompted. Grant only the actions you need. Choose **Search** and **View selected contact details** for browsing, **Check for duplicate contacts** with **Create a contact** for new records, and **Update a selected contact** for edits.
-2. Search by name or organization. Choose a matching row, then request the name, phone numbers or email addresses. If several entries look alike, verify their details before acting. A search never reads phone numbers, email addresses or notes.
-3. For a new contact, enter a name or organization and optionally one email address and phone number. Review the duplicate candidates in this source. **Create separately** keeps existing records intact. Editing the draft invalidates the check.
-4. To edit an existing contact, open the relevant field. Add a new entry or select the exact entry to replace. For a name or organization, change only the desired values. Clearing fields, merging and deleting records are unsupported.
-5. Review the target and change before approving a write. A verified result confirms a local readback on the selected Mac. Other devices may still be waiting for synchronization.
+Contacts is in development and has no official catalog release yet.
 
-Where available, choose **one email address** and an authorized Email draft or Calendar invitation preview in the same Area. The host checks the selection again before handing over that address. A preview does not add an attendee or send anything. Sending needs its own supported channel and approval. This package has no sending operation.
+## Features
 
-If the Mac is offline or locked, restore access on the same Mac. After a permission or binding change, confirm the source and select the contact again. Refresh stale records before editing. Check the address book and the host receipt after an interrupted save before attempting another change.
+- Search by name or organization. Results omit phone numbers, email addresses
+  and notes.
+- Select a match and request its name, phone numbers or email addresses.
+- Review possible duplicates before creating a separate contact.
+- Edit a name or organization, add a phone number or email address, or replace
+  one selected entry. Contacts cannot clear fields, merge or delete records.
+- Where available, pass one selected email address to an authorized Email
+  draft or Calendar invitation preview in the same Area. Aides checks the
+  address again first. A preview neither adds an attendee nor sends anything.
 
-## Develop and test
+## Getting started
+
+1. In a disposable Aides debug workspace with the development build installed,
+   add Contacts to an Area. Choose one Mac and a test address book containing
+   only synthetic contacts.
+2. Approve Contacts access on that Mac. Enable search and detail lookup.
+3. Enter a name or organization and choose **Search**. Check the organization
+   before selecting a match, then request only the field you need.
+4. For a write, review the target and changes before approving. A verified
+   save means Aides read back the change on that Mac. Other devices may
+   still be waiting for synchronization.
+
+## Examples
+
+**Distinguish two people with the same name.** Search for Alex Moon. If both
+Field Studio and Sky Studio appear, select the Sky Studio row to see that
+person’s email addresses. To change just the second address, select it and
+choose **Replace selected value**. Use **Add another** to keep both addresses.
+
+**Check a new contact.** Choose **New contact**, enter a name or organization
+and optionally one email address and one phone number. Choose **Check for
+duplicates**. If the matches belong to different people, choose **Create
+separately** to keep existing records intact. Check again after editing the draft.
+
+## Requirements
+
+Use Aides 0.8.1 or later with Apple host capability version 1 on both client
+and server. Each connection targets one Mac and one Contacts source. If the
+Mac is locked or offline, restore access on that same Mac. Refresh stale
+records before editing. After an interrupted save, check the address book and
+the Aides receipt before making another change.
+
+## Permissions
+
+Grant macOS Contacts access on the selected Mac and enable only the actions
+you need in Aides. After changing access or the source, confirm the address
+book and select the contact again.
+
+- **Search Contacts by name or organization** and **View selected contact
+  details** let you find a match and open one field at a time.
+- **Check for duplicate contacts** and **Create a contact** let you review
+  matches and save the checked draft.
+- **Update a selected contact** lets you change a record after Aides checks
+  its revision. Creates and updates can sync through the address book’s account.
+- Sending requires a separate supported channel and approval. Contacts has
+  no send action.
+
+## Development
 
 Use Node.js 24.12 or later and the same components revision as CI.
 
@@ -41,3 +94,16 @@ Use synthetic contacts only. Verify two people with the same name, multiple addr
 ~~~sh
 node "$AIDES_COMPONENT_CLI" preview component views/contacts.json normal - zh-Hans
 ~~~
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and the
+[development checklist](AGENTS.md). Include a synthetic regression case,
+permission changes, compatibility details and the verified ZIP digest in
+your pull request. Update the [changelog](CHANGELOG.md) for user-visible changes.
+Only the signed Aides catalog distributes official components. GitHub Release
+notes describe changes and do not provide installation packages.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
