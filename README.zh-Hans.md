@@ -1,0 +1,75 @@
+# 联系人
+
+## 概览 {#overview}
+
+在选定 Mac 的一本通讯录里查找个人或组织。你可以选择要打开的记录，只查看需要的字段。新建前可以查重，保存前可以逐项核对更改。
+
+## 功能 {#features}
+
+- 按姓名或组织搜索。结果列表不会显示电话、邮箱或备注。
+- 选中一条记录，再查看姓名、电话或邮箱。
+- 新建联系人前检查可能重复的记录，确认后可以单独新建。
+- 修改姓名或组织，追加电话或邮箱，或替换选中的一项。组件不能清空字段、合并或删除记录。
+- 如果当前领域支持，可以将选中的一个邮箱交给已授权的邮件草稿或日历邀请预览。Aides 会先重新核对地址。预览不会添加参会人或发送消息。
+
+## 使用入门 {#getting-started}
+
+1. 安装后，将“联系人”添加到一个领域。在“Mac 通讯录”中选择一台 Mac 和一本通讯录。
+2. 在这台 Mac 上允许访问通讯录，在 Aides 中启用搜索和查看详情。
+3. 输入姓名或组织，点击“搜索”。先核对组织再选择记录，接着选择需要的字段。
+4. 要保存更改，请先核对联系人和更改内容再批准。保存并核实表示 Aides 已在这台 Mac 上重新读取并确认了更改。其他设备可能还在等待同步。
+
+## 示例 {#examples}
+
+**区分同名联系人。** 搜索 Alex Moon。如果结果中同时出现 Field Studio 和 Sky Studio，选择 Sky Studio 对应的记录，再查看邮箱。要改第二个邮箱，选中它并点击“替换所选项”。要保留已有邮箱，请点击“追加一项”。
+
+**检查新联系人。** 点击“新建联系人”，填写姓名或组织。还可以填写一个邮箱和一个电话。点击“检查重复项”。如果匹配的记录属于其他人，点击“单独新建”即可保留原有记录。修改草稿后需要重新查重。
+
+## 使用要求 {#requirements}
+
+需要 Aides 0.8.1 或更高版本，客户端和工作区服务器都需支持 Apple 宿主能力 v1。每个连接只使用一台 Mac 上的一本通讯录。如果 Mac 已锁定或离线，请在原设备恢复访问。记录有变动时先刷新再编辑。如果保存中断，请先检查通讯录和 Aides 的操作回执，再决定是否重新操作。
+
+## 权限与数据 {#permissions}
+
+在所选 Mac 上授予 macOS 通讯录权限。在 Aides 中，组件视图和获授权的智能体都可以请求以下五种操作，请分别按需授权。更换来源或调整权限后，请重新确认通讯录并选择联系人。
+
+- 搜索姓名或组织、查看所选联系人详情。每次只读取指定的一类信息。
+- 检查重复项、创建联系人。先核对匹配项，再保存经过检查的草稿。
+- 更新所选联系人。Aides 会先核对记录版本。新建和更新的记录可能通过通讯录账户同步。
+- 联系人组件没有发送功能。发送消息需要另行选择受支持的渠道并批准操作。
+
+## 开发 {#development}
+
+使用 Node.js 24.12 或更高版本，以及与持续集成相同的组件工具提交。在仓库根目录执行以下命令。
+
+~~~sh
+git clone https://github.com/Aides-Project/components.git .aides-tools
+git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+node "$AIDES_COMPONENT_CLI" inspect
+node "$AIDES_COMPONENT_CLI" validate
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
+node "$AIDES_COMPONENT_CLI" package
+node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+~~~
+
+本地测试只使用一次性调试工作区。将 `AIDES_DEBUG_SERVER` 设为调试版 AidesServer 可执行文件的绝对路径，运行 `node .aides-tools/cli/isolated.mts dist/contacts-1.0.0.zip`。这一步可以检查安装、能力协商和卸载，无须读取联系人。正式安装需要官方签名目录的有效推荐。
+
+原生面板通过视图中的显式操作和 `ui.contacts.*` 文案完成选择、翻页和复核。静态扫描可能将仅供原生界面使用的文案标为未使用。打开页面、输入文字和切换语言均不得访问或修改通讯录。
+
+只使用合成联系人。测试同名、多个邮箱、选中后记录变化、查重后修改草稿、拒绝写入、撤权及响应中断。使用授权的草稿目标测试地址交接，确认前修改地址，验证过期选择会被拒绝。全程禁用发送。检查英文、简体中文和第三种语言的部分翻译回退。将 `AIDES_DESKTOP` 设为隔离的调试版可执行文件，用下面的命令分别预览 `normal`、`empty`、`denied` 和 `error` 状态。
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" preview component views/contacts.json normal - zh-Hans
+~~~
+
+## 参与贡献 {#contributing}
+
+请阅读[贡献指南](CONTRIBUTING.md)和[开发清单](AGENTS.md)。提交变更时附上合成回归用例、权限变化、兼容性说明和已核验的 ZIP 摘要。用户可见的变动应记入[更新日志](CHANGELOG.zh-Hans.md)。官方组件只通过签名目录分发。GitHub Release 记录变更，不提供安装包。
+
+## 许可 {#license}
+
+采用 [MIT 许可证](LICENSE)。复制时请保留版权及许可声明。

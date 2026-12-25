@@ -6,8 +6,6 @@ Contacts helps you find a person or organization in one Mac address book.
 You choose which record to open and which details to read. Before saving a
 change, you can check for duplicates and review exactly what will change.
 
-Contacts is in development and has no official catalog release yet.
-
 ## Features
 
 - Search by name or organization. Results omit phone numbers, email addresses
@@ -22,9 +20,8 @@ Contacts is in development and has no official catalog release yet.
 
 ## Getting started
 
-1. In a disposable Aides debug workspace with the development build installed,
-   add Contacts to an Area. Choose one Mac and a test address book containing
-   only synthetic contacts.
+1. After installing Contacts, add it to an Area. In **Mac Contacts**,
+   choose one Mac and the address book you want to search.
 2. Approve Contacts access on that Mac. Enable search and detail lookup.
 3. Enter a name or organization and choose **Search**. Check the organization
    before selecting a match, then request only the field you need.
@@ -54,8 +51,9 @@ the Aides receipt before making another change.
 
 ## Permissions
 
-Grant macOS Contacts access on the selected Mac and enable only the actions
-you need in Aides. After changing access or the source, confirm the address
+Grant macOS Contacts access on the selected Mac. The View and an authorized
+agent can request the five actions below. Enable only the actions you need
+for each caller. After changing access or the source, confirm the address
 book and select the contact again.
 
 - **Search Contacts by name or organization** and **View selected contact
