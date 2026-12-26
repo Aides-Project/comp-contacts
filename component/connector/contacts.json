@@ -4,7 +4,7 @@
     {
       "id": "search",
       "name": "Search Contacts by name or organization",
-      "description": "Search one chosen address book. Show matches and ask the user to choose one record. Never choose by name alone or merge records. Use next only when hasMore is true.",
+      "description": "Search one chosen address book. Show only names and organizations from the current results. Ask the user to choose a record and a field before requesting details. Never guess between matches or merge records. Use next only when hasMore is true.",
       "keywords": ["find contacts", "company", "查找联系人", "通讯录", "姓名", "组织"],
       "input": {
         "type": "object",
@@ -49,7 +49,7 @@
     {
       "id": "get",
       "name": "View selected contact details",
-      "description": "Use the selected record ID and request only name, phone or email. Ask which number or address to use. Use the host handoff for one chosen email and review the destination separately.",
+      "description": "Only after the user chooses a record and field, use the selected ID to request that field (name, phone or email). Ask which number or address to use. Use the host handoff for one chosen email and review the destination separately.",
       "keywords": ["contact details", "phone number", "email address", "联系人详情", "电话", "邮箱"],
       "input": {
         "type": "object",

@@ -10,6 +10,9 @@ change, you can check for duplicates and review exactly what will change.
 
 - Search by name or organization. Results omit phone numbers, email addresses
   and notes.
+- In chat, compare names and organizations from an approved search on the
+  requesting device. The temporary list never opens a record or fetches more
+  matches automatically.
 - Select a match and request its name, phone numbers or email addresses.
 - Review possible duplicates before creating a separate contact.
 - Edit a name or organization, add a phone number or email address, or replace
@@ -31,6 +34,11 @@ change, you can check for duplicates and review exactly what will change.
 
 ## Examples
 
+**Search in chat.** Ask “Who named Alex Moon is in my Mac address book?”
+Check the organization for each match. If two rows still look alike, open
+Contacts and confirm the record before requesting a field. After the list
+expires, request a new search to see current matches.
+
 **Distinguish two people with the same name.** Search for Alex Moon. If both
 Field Studio and Sky Studio appear, select the Sky Studio row to see that
 person’s email addresses. To change just the second address, select it and
@@ -43,9 +51,9 @@ separately** to keep existing records intact. Check again after editing the draf
 
 ## Requirements
 
-Use Aides 0.8.1 or later with Apple host capability version 1 on both client
-and server. Each connection targets one Mac and one Contacts source. If the
-Mac is locked or offline, restore access on that same Mac. Refresh stale
+Use Aides 0.8.3 or later with Apple host capability version 1 and chat
+summary version 1 on both client and server. Each connection targets one Mac
+and one Contacts source. If the Mac is locked or offline, restore access on that same Mac. Refresh stale
 records before editing. After an interrupted save, check the address book and
 the Aides receipt before making another change.
 
@@ -83,7 +91,7 @@ node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Install only in a disposable debug workspace for local testing. Set AIDES_DEBUG_SERVER to an absolute debug AidesServer executable and run `node .aides-tools/cli/isolated.mts dist/contacts-1.0.0.zip` to verify installation, capability negotiation and removal without reading contacts. Production installation requires an official signed catalog recommendation.
+Install only in a disposable debug workspace for local testing. Set AIDES_DEBUG_SERVER to an absolute debug AidesServer executable and run `node .aides-tools/cli/isolated.mts dist/contacts-1.1.0.zip` to verify installation, capability negotiation and removal without reading contacts. Production installation requires an official signed catalog recommendation.
 
 The native panel uses the View's explicit actions and `ui.contacts.*` messages for selection, paging and review. A static page scan may report native-only labels as unused. Opening the page, typing or changing the language must leave the address book untouched.
 

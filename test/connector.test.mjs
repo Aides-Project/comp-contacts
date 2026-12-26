@@ -16,7 +16,7 @@ test('Contacts uses exactly the five typed Apple actions under one grant', () =>
   const routes = matrix.filter(route => route.profile === 'apple.contacts')
   assert.equal(routes.length, 5)
   assert.equal(component.id, 'contacts')
-  assert.equal(component.minAidesVersion, '0.8.1')
+  assert.equal(component.minAidesVersion, '0.8.3')
   assert.deepEqual(connector.resources, resource)
   assert.deepEqual(Object.keys(connector).sort(), ['operations','resources'])
   assert.deepEqual(Object.keys(operations).sort(), ['create','duplicates','get','search','update'])
@@ -72,6 +72,8 @@ test('Reject broader callers, device overrides, missing effects and old hosts at
     assert.match(run(['package'], 1).field, /^connector\/contacts.json#\/operations\//)
   }
   writeFileSync(path, JSON.stringify(connector))
-  writeFileSync(join(dir,'component/component.json'), JSON.stringify({...component, minAidesVersion:'0.8.0'}))
-  assert.equal(run(['package'], 1).code, 'version')
+  for (const minAidesVersion of ['0.8.0','0.8.1','0.8.2']) {
+    writeFileSync(join(dir,'component/component.json'), JSON.stringify({...component, minAidesVersion}))
+    assert.equal(run(['package'], 1).code, 'version')
+  }
 })

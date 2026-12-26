@@ -3,7 +3,7 @@
   "component.description": "在选定 Mac 的通讯录中查找联系人和组织，保存前核对重复项和更改。",
   "connector.contacts.name": "Mac 通讯录",
   "view.contacts.name": "联系人",
-  "contacts.accessibility": "在选定的通讯录中查找联系人，选择联系人和要查看的字段。",
+  "contacts.accessibility": "在选定的通讯录中查找联系人。遇到同名联系人时，请先核对组织，再选择联系人和要查看的字段。",
   "contacts.error": "请检查所选 Mac 的连接和通讯录权限。若保存中断，请先核对通讯录中的记录再重试。",
   "contacts.createHint": "请填写姓名或组织，保存前检查重复项。",
   "ui.contacts.search": "搜索",

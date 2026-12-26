@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- Compare people with the same name by organization in a temporary chat list after approving a search. Phone numbers, email addresses and notes stay out of the list.
+- Choose a contact and a field separately to request details. This version requires Aides 0.8.3 or later.
+
 ## 1.0.0
 
 ### Added

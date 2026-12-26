@@ -3,7 +3,7 @@
   "component.description": "Find people and organizations in a selected Mac address book. Review duplicates and changes before saving.",
   "connector.contacts.name": "Mac Contacts",
   "view.contacts.name": "Contacts",
-  "contacts.accessibility": "Find contacts in the selected address book. Select a person and a field to see details.",
+  "contacts.accessibility": "Find contacts in the selected address book. Check the organization to distinguish people with the same name. Choose a contact and a field to see details.",
   "contacts.error": "Check the selected Mac and its Contacts access. If a save was interrupted, check the address book before trying again.",
   "contacts.createHint": "Enter a name or organization. Check for duplicates before saving.",
   "ui.contacts.search": "Search",

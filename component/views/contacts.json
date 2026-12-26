@@ -4,6 +4,12 @@
   "accessibility": "@l10n:contacts.accessibility",
   "emptyState": "@l10n:ui.contacts.noMatches",
   "errorState": "@l10n:contacts.error",
+  "chat": [
+    {
+      "mode": "summary", "connector": "contacts", "operation": "search",
+      "layout": "list", "fields": ["items.name", "items.organization"]
+    }
+  ],
   "state": {
     "query": "", "offset": 0, "id": "", "field": "", "selectedName": "", "revision": "",
     "givenName": "", "familyName": "", "organization": "", "email": "", "phone": "",
