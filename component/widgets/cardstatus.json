@@ -1,0 +1,39 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.cardstatus.name",
+  "target": "carddav",
+  "accessibility": "@l10n:cardstatus.access",
+  "emptyState": "@l10n:cardstatus.empty",
+  "errorState": "@l10n:cardstatus.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:cardstatus.book"
+      }
+    },
+    "required": ["resource"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "status",
+      "name": "@l10n:cardstatus.check",
+      "operation": "status",
+      "input": {"resource": "$state.resource"}
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "source": "status",
+      "fields": ["time", "stale"],
+      "columns": {
+        "time": {"label": "@l10n:cardstatus.time", "format": "dateTime", "timeZone": "local"},
+        "stale": {"label": "@l10n:cardstatus.stale"}
+      }
+    }
+  ]
+}

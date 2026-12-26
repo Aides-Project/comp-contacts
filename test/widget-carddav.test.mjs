@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
 import {test} from 'node:test'
+import {writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import manifest from '../component/component.json' with {type:'json'}
+import contacts from '../component/views/contacts.json' with {type:'json'}
+import widget from '../component/widgets/cardstatus.json' with {type:'json'}
+import en from '../component/locales/en.json' with {type:'json'}
+import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import {project} from './tools.mjs'
 import card from '../component/connector/carddav.json' with {type:'json'}
 import mac from '../component/connector/contacts.json' with {type:'json'}
@@ -34,4 +41,58 @@ test('Widget cannot invoke a Mac operation, CardDAV contact access, or a sync', 
   assert.equal(items.maxItems, 1)
   assert.deepEqual(items.items.required.toSorted(), ['stale','time'])
   assert.equal(items.items.additionalProperties, false)
+})
+
+test('One selected CardDAV book leads only to its own View. Mac Contacts still requires a manual search', () => {
+  const entry = manifest.widgets.find(w => w.id === 'cardstatus')
+  assert.deepEqual(entry, {id:'cardstatus',name:en['widget.cardstatus.name'],
+    entry:'widgets/cardstatus.json',requires:['connector:carddav']})
+  assert.equal(widget.target, 'carddav')
+  assert.deepEqual(manifest.views.find(v => v.id === widget.target).requires, entry.requires)
+  assert.deepEqual(manifest.views.find(v => v.id === 'contacts').requires, ['connector:contacts'])
+  assert.deepEqual(contacts.dataSources, [])
+  assert.ok(contacts.actions.some(a => a.operation === 'search'))
+  assert.deepEqual(widget.configuration, {type:'object',properties:{
+    resource:{type:'string',format:'resource',title:'@l10n:cardstatus.book'}
+  },required:['resource'],additionalProperties:false})
+  assert.deepEqual(widget.dataSources, [{id:'status',name:'@l10n:cardstatus.check',operation:'status',
+    input:{resource:'$state.resource'}}])
+  for (const key of ['state','actions','refresh','chat','editor','navigation']) {
+    assert.equal(widget[key], undefined)
+  }
+})
+
+test('Only the last local sync time and stale flag are displayed, with no row on an empty receipt', () => {
+  assert.equal(widget.presentationVersion, 4)
+  assert.deepEqual(widget.layout, [{type:'list',source:'status',fields:['time','stale'],columns:{
+    time:{label:'@l10n:cardstatus.time',format:'dateTime',timeZone:'local'},
+    stale:{label:'@l10n:cardstatus.stale'}
+  }}])
+  const [list] = widget.layout
+  assert.deepEqual(accepted.map(c => c.output.items.map(row => list.fields.map(k => row[k]))),
+    [[['2026-12-23T11:24:00Z',false]],[['2026-12-23T11:24:00Z',true]],[]])
+  for (const key of ['title','accessibility','errorState','emptyState']) assert.match(widget[key], /^@l10n:/)
+  for (const [,key] of JSON.stringify(widget).matchAll(/@l10n:([\w.]+)/g)) {
+    assert.ok(en[key]?.trim(), key)
+    assert.match(zh[key], /\p{Script=Han}/u, key)
+  }
+})
+
+test('Compiler rejects attempts to refresh, look up a person, or expose extra fields', t => {
+  const {dir,run} = project(t,runtime)
+  const path = join(dir,'component/widgets/cardstatus.json')
+  for (const change of [
+    w => w.dataSources[0].operation = 'refresh',
+    w => w.dataSources[0].operation = 'lookup',
+    w => w.dataSources[0].input.query = 'private',
+    w => w.layout[0].fields.push('name'),
+    w => w.layout[0].fields.push('phone'),
+    w => w.layout[0].fields.push('email'),
+    w => w.layout[0].fields.push('count')
+  ]) {
+    const copy = structuredClone(widget)
+    change(copy)
+    writeFileSync(path, JSON.stringify(copy))
+    assert.match(run(['package'],1).field, /^widgets\/cardstatus\.json#\//)
+  }
 })
