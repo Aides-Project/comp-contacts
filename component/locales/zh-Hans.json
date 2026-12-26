@@ -1,6 +1,6 @@
 {
   "component.name": "联系人",
-  "component.description": "在选定 Mac 的通讯录中查找联系人和组织，保存前核对重复项和更改。",
+  "component.description": "在选定的 Mac 或 Nextcloud 通讯录中查找和编辑联系人。新建独立联系人前先核对匹配项。",
   "connector.contacts.name": "Mac 通讯录",
   "view.contacts.name": "联系人",
   "contacts.accessibility": "在选定的通讯录中查找联系人。遇到同名联系人时，请先核对组织，再选择联系人和要查看的字段。",
@@ -34,5 +34,7 @@
   "ui.contacts.noValues": "此字段暂无内容",
   "ui.contacts.review": "核对更改",
   "ui.contacts.cancel": "取消",
-  "ui.contacts.get": "查看详情"
+  "ui.contacts.get": "查看详情",
+  "connector.carddav.name": "Nextcloud CardDAV",
+  "connector.carddav.resourceHint": "从已连接的 Nextcloud 账户选择一本通讯录。系统通讯录只读。"
 }

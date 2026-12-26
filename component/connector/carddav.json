@@ -1,0 +1,818 @@
+{
+  "connections": [
+    {
+      "id": "carddav",
+      "origin": "https://carddav.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "book",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Search a Nextcloud address book",
+      "aliases": [
+        "搜索 Nextcloud 通讯录"
+      ],
+      "description": "Search one selected book by name or organization. Use steps of eight. An empty query makes no request. Select a row before reading any details.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 248
+          }
+        },
+        "required": [
+          "query",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "organization": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "writable": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "organization",
+                "writable"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 248
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "lookup",
+      "name": "Compare Nextcloud names and organizations",
+      "aliases": [
+        "核对 Nextcloud 姓名和组织"
+      ],
+      "description": "Use a local model only. Show the selected book’s matching names and organizations. Ask before continuing with next. Stop at -1. Never infer an identity, forward results or fetch details.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 248
+          }
+        },
+        "required": [
+          "query",
+          "offset"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "organization": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "name",
+                "organization"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 248
+          }
+        },
+        "required": [
+          "items",
+          "next"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "phones",
+      "name": "View phone numbers",
+      "aliases": [
+        "查看电话号码"
+      ],
+      "description": "Only for the selected version. Choose a labeled number explicitly. No handoff.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "index",
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "writable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "writable"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "emails",
+      "name": "View email addresses",
+      "aliases": [
+        "查看邮箱地址"
+      ],
+      "description": "Only for the selected version. Choose a labeled address explicitly. No handoff.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "index",
+                "label",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "writable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "writable"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "duplicates",
+      "name": "Review possible duplicates",
+      "aliases": [
+        "核对可能重复的联系人"
+      ],
+      "description": "Review matching names in this book for this exact draft. Never merge. Recheck after each change.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "email": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 254
+          }
+        },
+        "required": [
+          "name",
+          "organization",
+          "phone",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "organization": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "name",
+                "organization"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "review": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "hasDuplicates": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "items",
+          "review",
+          "hasDuplicates"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a Nextcloud contact",
+      "aliases": [
+        "新建 Nextcloud 联系人"
+      ],
+      "description": "Use a current review. Set separate only when explicitly approved despite matches. Create in a writable book and verify by reading back.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          },
+          "email": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 254
+          },
+          "review": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "separate": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "organization",
+          "phone",
+          "email",
+          "review",
+          "separate"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "update",
+      "name": "Edit one Nextcloud contact field",
+      "aliases": [
+        "修改 Nextcloud 联系人单个字段"
+      ],
+      "description": "Supply the selected name and original value. Use a one-based phone or email index, or zero and an empty original to append. Name and organization use zero. On conflict review again. Check uncertain saves first.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "selectedName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "name",
+              "organization",
+              "phone",
+              "email"
+            ]
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "previous": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "id",
+          "selectedName",
+          "field",
+          "index",
+          "previous",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "refresh",
+      "name": "Sync Nextcloud contact versions",
+      "aliases": [
+        "同步 Nextcloud 联系人版本"
+      ],
+      "description": "Store only version metadata for the authorized book under a separate background rule.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2048
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "sync",
+        "action": "refresh",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    },
+    {
+      "id": "status",
+      "name": "Check address book sync status",
+      "aliases": [
+        "查看通讯录同步状态"
+      ],
+      "description": "Read the last authorized refresh time and stale flag only. No live contact access.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "time": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "stale": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "time",
+                "stale"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "carddav",
+      "resources": [
+        "book"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "carddav"
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "component.name": "Contacts",
-  "component.description": "Find people and organizations in a selected Mac address book. Review duplicates and changes before saving.",
+  "component.description": "Find and edit contacts in a selected Mac or Nextcloud address book. Review matches before creating a separate contact.",
   "connector.contacts.name": "Mac Contacts",
   "view.contacts.name": "Contacts",
   "contacts.accessibility": "Find contacts in the selected address book. Check the organization to distinguish people with the same name. Choose a contact and a field to see details.",
@@ -34,5 +34,7 @@
   "ui.contacts.noValues": "No entries for this field",
   "ui.contacts.review": "Review changes",
   "ui.contacts.cancel": "Cancel",
-  "ui.contacts.get": "View details"
+  "ui.contacts.get": "View details",
+  "connector.carddav.name": "Nextcloud CardDAV",
+  "connector.carddav.resourceHint": "Select one address book from the connected Nextcloud account. System contacts are read-only."
 }

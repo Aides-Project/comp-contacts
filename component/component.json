@@ -2,14 +2,30 @@
   "schemaVersion": 1,
   "id": "contacts",
   "name": "Contacts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAidesVersion": "0.8.3",
-  "description": "Find people and organizations in a selected Mac address book. Review duplicates and changes before saving.",
+  "description": "Find and edit contacts in a selected Mac or Nextcloud address book. Review matches before creating a separate contact.",
   "license": "MIT",
   "connectors": [
-    { "id": "contacts", "name": "Mac Contacts", "entry": "connector/contacts.json" }
+    {
+      "id": "contacts",
+      "name": "Mac Contacts",
+      "entry": "connector/contacts.json"
+    },
+    {
+      "id": "carddav",
+      "name": "Nextcloud CardDAV",
+      "entry": "connector/carddav.json"
+    }
   ],
   "views": [
-    { "id": "contacts", "name": "Contacts", "entry": "views/contacts.json", "requires": ["connector:contacts"] }
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "entry": "views/contacts.json",
+      "requires": [
+        "connector:contacts"
+      ]
+    }
   ]
 }

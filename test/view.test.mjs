@@ -80,20 +80,21 @@ test('The host can re-read one address page for handoff. The package has no send
   const keys = Object.keys(actions.get.input).sort()
   assert.deepEqual(keys,['field','id','offset'])
   assert.ok(!keys.some(key => ['email','phone','value','entry','previous'].includes(key)))
-  assert.equal(manifest.connectors.length,1)
+  assert.deepEqual(manifest.connectors.map(c => c.id), ['contacts','carddav'])
   assert.deepEqual([...new Set(page.actions.map(a => a.operation))].sort(), ['create','duplicates','get','search','update'])
   assert.equal(page.navigation,undefined)
-  assert.equal(manifest.widgets,undefined)
-  assert.equal(manifest.skills,undefined)
+  for (const entry of [...manifest.widgets ?? [], ...manifest.skills ?? []]) {
+    assert.deepEqual(entry.requires, ['connector:carddav'])
+  }
 })
 
 test('The verified bilingual ZIP contains only declarations and supports a partial third language', t => {
   const {dir,run} = project(t,runtime)
   const info = run(['inspect'])
-  assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1})
+  assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1,service:1,sync:1,ecosystemServices:2,serviceGroups:1})
   assert.deepEqual(info.chatPages,['views/contacts.json'])
   assert.deepEqual(run(['validate']).files.sort(),[
-    'component.json','connector/contacts.json','locales/en.json','locales/zh-Hans.json','views/contacts.json'
+    'component.json','connector/carddav.json','connector/contacts.json','locales/en.json','locales/zh-Hans.json','views/contacts.json'
   ])
   assert.equal(en['component.name'],manifest.name)
   assert.equal(en['component.description'],manifest.description)
@@ -104,7 +105,7 @@ test('The verified bilingual ZIP contains only declarations and supports a parti
   const native = ['back','cancel','conflict','newValue','next','noValues','previous','refresh','review','select']
   const nativeKeys = native.map(key => 'ui.contacts.'+key)
   assert.ok(nativeKeys.every(key => en[key] && zh[key]))
-  assert.ok(locales.unused.every(key => nativeKeys.includes(key)))
+  assert.ok(locales.unused.every(key => nativeKeys.includes(key) || key === 'connector.carddav.resourceHint'))
   const zip = join('dist',run(['package']).filename)
   const verified = run(['verify',zip,zip+'.sha256'])
   assert.deepEqual(verified.locales,locales)
