@@ -2,14 +2,67 @@
   "schemaVersion": 1,
   "id": "contacts",
   "name": "Contacts",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAidesVersion": "0.8.3",
-  "description": "Find people and organizations in a selected Mac address book. Review duplicates and changes before saving.",
+  "description": "Find and edit contacts in a selected Mac or Nextcloud address book. Review matches before creating a separate contact.",
   "license": "MIT",
   "connectors": [
-    { "id": "contacts", "name": "Mac Contacts", "entry": "connector/contacts.json" }
+    {
+      "id": "contacts",
+      "name": "Mac Contacts",
+      "entry": "connector/contacts.json"
+    },
+    {
+      "id": "carddav",
+      "name": "Nextcloud CardDAV",
+      "entry": "connector/carddav.json"
+    }
   ],
   "views": [
-    { "id": "contacts", "name": "Contacts", "entry": "views/contacts.json", "requires": ["connector:contacts"] }
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "entry": "views/contacts.json",
+      "requires": [
+        "connector:contacts"
+      ]
+    },
+    {
+      "id": "carddav",
+      "name": "Nextcloud Contacts",
+      "entry": "views/carddav.json",
+      "requires": [
+        "connector:carddav"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "cardstatus",
+      "name": "Nextcloud contact sync",
+      "entry": "widgets/cardstatus.json",
+      "requires": [
+        "connector:carddav"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "carddav",
+      "name": "Find Nextcloud contacts",
+      "description": "Find matching names and organizations in one Nextcloud address book using an approved local model. Choose private details in Contacts.",
+      "entry": "skills/carddav/SKILL.md",
+      "requires": [
+        "connector:carddav"
+      ],
+      "aliases": [
+        "Nextcloud contact search",
+        "查找 Nextcloud 联系人"
+      ],
+      "examples": [
+        "Which organizations are listed for Alex in my Nextcloud address book?",
+        "我的 Nextcloud 通讯录里，名叫 Alex 的联系人分别属于哪些组织？"
+      ]
+    }
   ]
 }

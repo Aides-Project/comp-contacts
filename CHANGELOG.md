@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+
+- Connect a separate Nextcloud address book and compare names and organizations before opening a phone number or email address.
+- Check a draft for matching names and create a separate contact after review. Edit one field at a time in a writable book. System contacts stay read-only.
+- Allow name and organization lookup with a local model or show the last authorized sync time in a widget. Each option needs separate approval.
+- Recheck a chosen email address before opening a local draft or previewing an invitation. Nothing is sent.
+
+### Upgrade
+
+- Mac Contacts keeps its existing binding and permission choices. Choose a Nextcloud account and one book to enable CardDAV. No contacts are copied between sources.
+
 ## 1.1.0
 
 ### Added

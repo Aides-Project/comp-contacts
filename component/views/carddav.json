@@ -1,0 +1,531 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.carddav.name",
+  "accessibility": "@l10n:carddav.access",
+  "emptyState": "@l10n:carddav.empty",
+  "errorState": "@l10n:carddav.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:carddav.book"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "state": {
+    "query": "",
+    "offset": 0,
+    "internal": false,
+    "name": "",
+    "organization": "",
+    "phone": "",
+    "email": "",
+    "writable": false,
+    "newName": "",
+    "newOrganization": "",
+    "mode": "phone",
+    "previous": "",
+    "value": "",
+    "editName": false,
+    "editOrganization": false,
+    "editValue": false
+  },
+  "dataSources": [
+    {
+      "id": "search",
+      "operation": "search",
+      "input": {
+        "resource": "$state.resource",
+        "query": "$state.query",
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "phones",
+      "operation": "phones",
+      "name": "@l10n:carddav.phones",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "emails",
+      "operation": "emails",
+      "name": "@l10n:carddav.emails",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "duplicates",
+      "operation": "duplicates",
+      "name": "@l10n:carddav.duplicates",
+      "input": {
+        "resource": "$state.resource",
+        "name": "$state.name",
+        "organization": "$state.organization",
+        "phone": "$state.phone",
+        "email": "$state.email"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:carddav.create",
+      "input": {
+        "resource": "$state.resource",
+        "name": "$state.name",
+        "organization": "$state.organization",
+        "phone": "$state.phone",
+        "email": "$state.email",
+        "review": "$result.review",
+        "separate": false
+      }
+    },
+    {
+      "id": "separate",
+      "operation": "create",
+      "name": "@l10n:carddav.separate",
+      "input": {
+        "resource": "$state.resource",
+        "name": "$state.name",
+        "organization": "$state.organization",
+        "phone": "$state.phone",
+        "email": "$state.email",
+        "review": "$result.review",
+        "separate": true
+      }
+    },
+    {
+      "id": "rename",
+      "operation": "update",
+      "name": "@l10n:carddav.rename",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "selectedName": "$row.name",
+        "field": "name",
+        "index": 0,
+        "previous": "$row.name",
+        "value": "$state.newName"
+      }
+    },
+    {
+      "id": "reorganize",
+      "operation": "update",
+      "name": "@l10n:carddav.reorganize",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "selectedName": "$row.name",
+        "field": "organization",
+        "index": 0,
+        "previous": "$row.organization",
+        "value": "$state.newOrganization"
+      }
+    },
+    {
+      "id": "change",
+      "operation": "update",
+      "name": "@l10n:carddav.change",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id",
+        "selectedName": "$row.name",
+        "field": "$state.mode",
+        "index": "$state.index",
+        "previous": "$state.previous",
+        "value": "$state.value"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:carddav.source"
+    },
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:carddav.book"
+    },
+    {
+      "type": "form",
+      "children": [
+        {
+          "type": "search",
+          "id": "query",
+          "title": "@l10n:carddav.query"
+        },
+        {
+          "type": "number",
+          "id": "offset",
+          "title": "@l10n:carddav.offset",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "stat",
+          "source": "search",
+          "fields": [
+            "next"
+          ],
+          "title": "@l10n:carddav.next"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.matchHelp"
+        }
+      ]
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:carddav.new",
+      "children": [
+        {
+          "type": "binding",
+          "title": "@l10n:carddav.source"
+        },
+        {
+          "type": "binding",
+          "id": "resource",
+          "title": "@l10n:carddav.book"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.draft"
+        },
+        {
+          "type": "input",
+          "id": "name",
+          "title": "@l10n:carddav.name",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "organization",
+          "title": "@l10n:carddav.organization"
+        },
+        {
+          "type": "input",
+          "id": "phone",
+          "title": "@l10n:carddav.phone"
+        },
+        {
+          "type": "input",
+          "id": "email",
+          "title": "@l10n:carddav.email"
+        },
+        {
+          "type": "button",
+          "action": "duplicates",
+          "title": "@l10n:carddav.duplicates"
+        },
+        {
+          "type": "result",
+          "action": "duplicates",
+          "title": "@l10n:carddav.candidates",
+          "itemsKey": "items",
+          "fields": [
+            "name",
+            "organization"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:carddav.name"
+            },
+            "organization": {
+              "label": "@l10n:carddav.organization"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.review"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.recover"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:carddav.create"
+        },
+        {
+          "type": "button",
+          "action": "separate",
+          "title": "@l10n:carddav.separate"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "fields": [
+            "verified"
+          ],
+          "columns": {
+            "verified": {
+              "label": "@l10n:carddav.verified"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "separate",
+          "fields": [
+            "verified"
+          ],
+          "columns": {
+            "verified": {
+              "label": "@l10n:carddav.verified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "rename",
+      "fields": [
+        "verified"
+      ],
+      "columns": {
+        "verified": {
+          "label": "@l10n:carddav.verified"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "reorganize",
+      "fields": [
+        "verified"
+      ],
+      "columns": {
+        "verified": {
+          "label": "@l10n:carddav.verified"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "change",
+      "fields": [
+        "verified"
+      ],
+      "columns": {
+        "verified": {
+          "label": "@l10n:carddav.verified"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "source": "search",
+      "title": "@l10n:carddav.matches",
+      "fields": [
+        "name",
+        "organization",
+        "writable"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:carddav.name"
+        },
+        "organization": {
+          "label": "@l10n:carddav.organization"
+        },
+        "writable": {
+          "label": "@l10n:carddav.writable"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "phones",
+          "title": "@l10n:carddav.phones"
+        },
+        {
+          "type": "result",
+          "action": "phones",
+          "title": "@l10n:carddav.phones",
+          "itemsKey": "items",
+          "fields": [
+            "index",
+            "label",
+            "value"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:carddav.index"
+            },
+            "label": {
+              "label": "@l10n:carddav.label"
+            },
+            "value": {
+              "label": "@l10n:carddav.phone"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "emails",
+          "title": "@l10n:carddav.emails"
+        },
+        {
+          "type": "result",
+          "action": "emails",
+          "title": "@l10n:carddav.emails",
+          "itemsKey": "items",
+          "fields": [
+            "index",
+            "label",
+            "value"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:carddav.index"
+            },
+            "label": {
+              "label": "@l10n:carddav.label"
+            },
+            "value": {
+              "label": "@l10n:carddav.email"
+            }
+          }
+        },
+        {
+          "type": "toggle",
+          "id": "writable",
+          "initialField": "writable",
+          "visibleWhen": "internal",
+          "title": "@l10n:carddav.writable"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.protect"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "writable",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:carddav.recover"
+            },
+            {
+              "type": "toggle",
+              "id": "editName",
+              "title": "@l10n:carddav.rename"
+            },
+            {
+              "type": "form",
+              "visibleWhen": "editName",
+              "children": [
+                {
+                  "type": "input",
+                  "id": "newName",
+                  "title": "@l10n:carddav.newName",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "rename",
+                  "title": "@l10n:carddav.rename"
+                }
+              ]
+            },
+            {
+              "type": "toggle",
+              "id": "editOrganization",
+              "title": "@l10n:carddav.reorganize"
+            },
+            {
+              "type": "form",
+              "visibleWhen": "editOrganization",
+              "children": [
+                {
+                  "type": "input",
+                  "id": "newOrganization",
+                  "title": "@l10n:carddav.newOrganization",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "reorganize",
+                  "title": "@l10n:carddav.reorganize"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:carddav.editing"
+            },
+            {
+              "type": "toggle",
+              "id": "editValue",
+              "title": "@l10n:carddav.edit"
+            },
+            {
+              "type": "form",
+              "visibleWhen": "editValue",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "@l10n:carddav.multi"
+                },
+                {
+                  "type": "segmented",
+                  "id": "mode",
+                  "title": "@l10n:carddav.mode",
+                  "required": true,
+                  "options": [
+                    "phone",
+                    "email"
+                  ],
+                  "optionLabels": [
+                    "@l10n:carddav.phone",
+                    "@l10n:carddav.email"
+                  ]
+                },
+                {
+                  "type": "number",
+                  "title": "@l10n:carddav.index",
+                  "id": "index",
+                  "integer": true,
+                  "required": true
+                },
+                {
+                  "type": "input",
+                  "id": "previous",
+                  "title": "@l10n:carddav.previous"
+                },
+                {
+                  "type": "input",
+                  "id": "value",
+                  "title": "@l10n:carddav.value",
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "change",
+                  "title": "@l10n:carddav.change"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
