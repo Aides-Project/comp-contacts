@@ -38,7 +38,7 @@ change, you can check for duplicates and review exactly what will change.
    save means Aides read back the change on that Mac. Other devices may
    still be waiting for synchronization.
 
-**Using Nextcloud instead.** Select **Nextcloud CardDAV** in Contacts.
+**Using Nextcloud.** Select **Nextcloud CardDAV** in Contacts.
 Confirm your HTTPS instance including any port and deployment path. For
 example, use `https://cloud.example/office`. Only allow private network
 access for an instance you trust. Select the minimum scopes, then approve
@@ -59,19 +59,16 @@ Field Studio and Sky Studio appear, select the Sky Studio row to see that
 person’s email addresses. To change just the second address, select it and
 choose **Replace selected value**. Use **Add another** to keep both addresses.
 
-**Check a new contact.** Choose **New contact**, enter a name or organization
+**Check a new Mac contact.** Choose **New contact**, enter a name or organization
 and optionally one email address and one phone number. Choose **Check for
 duplicates**. If the matches belong to different people, choose **Create
 separately** to keep existing records intact. Check again after editing the draft.
 
-**Change a work number in Nextcloud.** Check the account, book and
-organization before opening phone numbers. Identify the number by label
-and position. Use its one-based position and current value to replace
-only that entry. Zero and a blank previous value append an entry. Review
-the proposed value before approving. A verified save means a fresh read
-matched the proposed card. If a conflict occurs, compare the latest
-record with your draft before approving again. If the outcome is unknown,
-look at the original book first. Do not repeat the save automatically.
+**Nextcloud Contacts.** Choose one address book, then search by display name or organization. Start at 0. For more matches, enter the next start value and run the same search. A value of −1 means there are no more pages. Verify the organization and select a row before requesting its phone numbers or email addresses. For a replacement, note the entry number and original value before opening the editor. Use 0 with an empty original to append. Aides verifies the saved card by reading it again. Resolve conflicts against a fresh search. Check an uncertain save in Nextcloud before approving another change.
+
+**Find Nextcloud contacts.** Ask “Which organizations are listed for Alex in my Nextcloud address book?” With display and local model access plus `card.read` and `card.agent`, the skill lists up to eight matching names and organizations at a time. Ask again for the next page. For a phone number or email address, open **Nextcloud Contacts** and select the person and field. Each field needs separate permission. Only the native page can offer a handoff. Choose a single email address and a destination in the same non-project Area, then approve a fresh check. A new local draft also needs storage permission for this book and a separate approval. An Apple Calendar invitation preview needs a Mac with calendar creation access. Neither path sends anything.
+
+Add **Nextcloud contact sync** to the area and select the address book authorized for that connection. The card shows the last sync in local time and whether that result is out of date. Opening or reloading the card checks a saved result only. It does not fetch contacts or start a sync. If no time appears, check the selected book, display permission, and the separately approved sync rule with storage and background access.
 
 ## Requirements
 
@@ -120,8 +117,14 @@ book and operations. Files and calendars require separate authorization.
   authorize reviewed creation and single-field edits. Changing a display
   name leaves the structured name intact. Labels, photos and extensions
   stay in the original card. No merge or deletion is available.
+- Choosing an email for a draft or invitation preview requires a fresh
+  check of the card version, exact address, label and position. Return to
+  the initiating device to continue. Storage permission is only needed
+  for a new local draft. The invitation preview remains on that device.
 - `card.agent` requires separate local model permission. Only names and
-  organizations appear in the answer. Cloud inference, indexing and
+  organizations appear in the answer. If a query or result looks like
+  a phone number, address or link, open the native page to verify it.
+  Cloud inference, indexing and
   automatic transfer to another service are disabled.
 - `card.sync` lets an approved automation store version metadata, object
   keys and a checkpoint. Enable storage and background access separately.
@@ -146,6 +149,9 @@ node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/carddav.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/view-carddav.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/widget-carddav.json
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.2.0
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
 node "$AIDES_COMPONENT_CLI" package
