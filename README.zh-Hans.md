@@ -65,7 +65,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。本地候选包将 `AIDES_COMPONENT_CLI` 指向经复核并支持服务组 v1 的组件工具 `cli/index.mts`。在兼容工具公开前保留原工作流引用，旧版基线仍使用锁定的工具。在仓库根目录运行以下检查。
+使用 Node.js 24.12 或更高版本。检出[工作流固定的工具提交](.github/workflows/check.yml)，将 `AIDES_COMPONENT_CLI` 指向其中支持服务组 v1 的 `cli/index.mts` 绝对路径。在仓库根目录运行以下检查。
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
