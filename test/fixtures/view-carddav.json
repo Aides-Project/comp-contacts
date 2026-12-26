@@ -1,0 +1,11 @@
+[
+  {"connector":"carddav","operation":"search","caller":"view","input":{"resource":"team","query":"","offset":0},"output":{"items":[],"next":-1},"expect":"accept"},
+  {"connector":"carddav","operation":"search","caller":"view","input":{"resource":"team","query":"River","offset":8},"output":{"items":[{"id":"record-a","name":"River","organization":"North","writable":true},{"id":"record-b","name":"River","organization":"North","writable":true},{"id":"record-c","name":"River","organization":"South","writable":false}],"next":16},"expect":"accept"},
+  {"connector":"carddav","operation":"search","caller":"view","input":{"resource":"team","query":"River","offset":256},"output":{"items":[],"next":-1},"expect":"deny"},
+  {"connector":"carddav","operation":"search","caller":"view","input":{"resource":"team","query":"River","offset":0},"output":{"items":[{"id":"record-a","name":"River","organization":"North","writable":true,"email":"private@example.invalid"}],"next":-1},"expect":"deny"},
+  {"connector":"carddav","operation":"phones","caller":"view","input":{"resource":"team","id":"record-b"},"output":{"items":[{"index":1,"label":"home","value":"+1 202 555 0101"},{"index":2,"label":"work","value":"+1 202 555 0102"}],"writable":true},"expect":"accept"},
+  {"connector":"carddav","operation":"emails","caller":"view","input":{"resource":"team","id":"record-b"},"output":{"items":[{"index":1,"label":"work","value":"river@example.invalid"},{"index":2,"label":"work","value":"river.team@example.invalid"}],"writable":true},"expect":"accept"},
+  {"connector":"carddav","operation":"emails","caller":"view","input":{"resource":"team","id":"record-c"},"output":{"items":[],"writable":false},"expect":"accept"},
+  {"connector":"carddav","operation":"emails","caller":"view","input":{"resource":"team","id":"record-b","target":"mail"},"output":{"items":[],"writable":false},"expect":"deny"},
+  {"connector":"carddav","operation":"phones","caller":"view","input":{"resource":"team","name":"River"},"output":{"items":[],"writable":false},"expect":"deny"}
+]

@@ -1,0 +1,182 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.carddav.name",
+  "accessibility": "@l10n:carddav.access",
+  "emptyState": "@l10n:carddav.empty",
+  "errorState": "@l10n:carddav.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "format": "resource",
+        "title": "@l10n:carddav.book"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "state": {
+    "query": "",
+    "offset": 0,
+    "internal": false,
+    "selection": ""
+  },
+  "dataSources": [
+    {
+      "id": "search",
+      "operation": "search",
+      "input": {
+        "resource": "$state.resource",
+        "query": "$state.query",
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "phones",
+      "operation": "phones",
+      "name": "@l10n:carddav.phones",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "emails",
+      "operation": "emails",
+      "name": "@l10n:carddav.emails",
+      "input": {
+        "resource": "$state.resource",
+        "id": "$row.id"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:carddav.source"
+    },
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:carddav.book"
+    },
+    {
+      "type": "form",
+      "children": [
+        {
+          "type": "search",
+          "id": "query",
+          "title": "@l10n:carddav.query"
+        },
+        {
+          "type": "number",
+          "id": "offset",
+          "title": "@l10n:carddav.offset",
+          "integer": true,
+          "required": true
+        },
+        {
+          "type": "stat",
+          "source": "search",
+          "fields": [
+            "next"
+          ],
+          "title": "@l10n:carddav.next"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:carddav.matchHelp"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "search",
+      "title": "@l10n:carddav.matches",
+      "fields": [
+        "name",
+        "organization",
+        "writable"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:carddav.name"
+        },
+        "organization": {
+          "label": "@l10n:carddav.organization"
+        },
+        "writable": {
+          "label": "@l10n:carddav.writable"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "selection",
+          "initialField": "id",
+          "visibleWhen": "internal",
+          "title": "@l10n:carddav.matches"
+        },
+        {
+          "type": "button",
+          "action": "phones",
+          "title": "@l10n:carddav.phones"
+        },
+        {
+          "type": "result",
+          "action": "phones",
+          "title": "@l10n:carddav.phones",
+          "itemsKey": "items",
+          "fields": [
+            "index",
+            "label",
+            "value"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:carddav.index"
+            },
+            "label": {
+              "label": "@l10n:carddav.label"
+            },
+            "value": {
+              "label": "@l10n:carddav.phone"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "action": "emails",
+          "title": "@l10n:carddav.emails"
+        },
+        {
+          "type": "result",
+          "action": "emails",
+          "title": "@l10n:carddav.emails",
+          "itemsKey": "items",
+          "fields": [
+            "index",
+            "label",
+            "value"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:carddav.index"
+            },
+            "label": {
+              "label": "@l10n:carddav.label"
+            },
+            "value": {
+              "label": "@l10n:carddav.email"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
