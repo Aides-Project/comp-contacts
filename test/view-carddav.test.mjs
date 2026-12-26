@@ -53,13 +53,11 @@ test('One selected book, blank initial search and explicit paging without sendin
   assert.deepEqual(table.fields,['name','organization','writable'])
 })
 
-test('A row switch invalidates details even when both summaries match. No package handoff or preselection', () => {
+test('Each detail request uses the selected row even for identical summaries. No package handoff or preselection', () => {
   assert.deepEqual({...first,id:selected.id},selected)
   assert.notEqual(first.id,selected.id)
-  const selection = rows.find(n => n.initialField === 'id')
-  assert.equal(page.state[selection.visibleWhen],false)
-  assert.ok(!controls.some(n => n.id === selection.visibleWhen))
-  assert.ok(!page.actions.some(a => Object.values(a.input).includes('$state.' + selection.id)))
+  assert.ok(!rows.some(n => n.initialField === 'id'))
+  assert.equal(page.state.id,undefined)
   for (const key of ['phones','emails']) {
     const action = actions[key]
     assert.equal(action.operation,key)
@@ -84,4 +82,66 @@ test('All page strings have English and Simplified Chinese copy. Check actual CL
   assert.equal(manifest.views.find(v => v.id === 'carddav').name,en['view.carddav.name'])
   const {run} = project(t,new URL('../component/',import.meta.url))
   assert.equal(run(['test','component',new URL('fixtures/view-carddav.json',import.meta.url).pathname]).cases,fixtures.length)
+})
+
+test('Creating requires the current draft review. Only the explicit separate action opts into a matching name', () => {
+  const sheet = page.layout.find(n => n.type === 'sheet')
+  const fields = nodes(sheet.children)
+  assert.ok(fields.some(n => n.id === 'name' && n.required))
+  assert.ok(!controls.some(n => ['review','separate'].includes(n.id)))
+  assert.deepEqual(fields.filter(n => n.type === 'button').map(n => n.action),['duplicates','create','separate'])
+  assert.deepEqual(fields.find(n => n.action === 'duplicates' && n.type === 'result').fields,['name','organization'])
+  for (const {input,output} of cases('duplicates')) {
+    const {resource:book,...draft} = input
+    assert.equal(book,resource)
+    assert.deepEqual(request(actions.duplicates,draft),input)
+    const operation = output.hasDuplicates ? actions.separate : actions.create
+    assert.equal(operation.input.review,'$result.review')
+    assert.throws(() => request(operation,draft),/Unresolved/)
+    const submitted = request(operation,draft,null,output)
+    const approved = cases('create').find(c => c.input.review === output.review)
+    assert.deepEqual(submitted,approved.input)
+    assert.deepEqual({...submitted,separate:!submitted.separate},
+      request(output.hasDuplicates ? actions.create : actions.separate,draft,null,output))
+  }
+})
+
+test('Read-only rows hide all edits. Every update pins one observed row, field and original value', () => {
+  const gate = rows.find(n => n.initialField === 'writable')
+  assert.equal(gate.type,'toggle')
+  assert.equal(page.state[gate.visibleWhen],false)
+  assert.equal(page.state[gate.id],false)
+  assert.equal(locked[gate.initialField],false)
+  assert.equal(selected[gate.initialField],true)
+  const editor = rows.find(n => n.visibleWhen === gate.id)
+  const changes = nodes(editor.children)
+  assert.deepEqual(changes.filter(n => n.type === 'button').map(n => n.action),['rename','reorganize','change'])
+  assert.ok(changes.some(n => n.id === 'index' && n.required && n.integer))
+  assert.deepEqual(changes.find(n => n.id === 'mode').options,['phone','email'])
+  assert.equal(page.state.index,undefined)
+  assert.ok(!controls.some(n => n.id === gate.visibleWhen))
+  assert.deepEqual([...new Set(page.actions.map(a => a.operation))].sort(),
+    ['create','duplicates','emails','phones','update'])
+  for (const {input} of cases('update')) {
+    const {index,field,previous,value} = input
+    const action = actions[{name:'rename',organization:'reorganize'}[field] ?? 'change']
+    assert.equal(action.operation,'update')
+    assert.equal(action.input.id,'$row.id')
+    assert.equal(action.input.selectedName,'$row.name')
+    let edits
+    if (['name','organization'].includes(field)) {
+      assert.equal(action.input.previous,'$row.' + field)
+      edits = field === 'name' ? {newName:value} : {newOrganization:value}
+    } else {
+      if (index === 0) assert.equal(previous,'')
+      else assert.equal(previous,cases(field + 's')[0].output.items[index-1].value)
+      edits = {mode:field,index,previous,value}
+    }
+    assert.deepEqual(request(action,edits,selected),input)
+    assert.throws(() => request(action,edits),/Unresolved/)
+  }
+  for (const action of page.actions.filter(a => ['update','create'].includes(a.operation))) {
+    const results = controls.filter(n => n.type === 'result' && n.action === action.id)
+    assert.deepEqual(results.map(n => n.fields),[['verified']])
+  }
 })
