@@ -27,12 +27,14 @@
     "phone": "",
     "email": "",
     "writable": false,
-    "edit": false,
     "newName": "",
     "newOrganization": "",
     "mode": "phone",
     "previous": "",
-    "value": ""
+    "value": "",
+    "editName": false,
+    "editOrganization": false,
+    "editValue": false
   },
   "dataSources": [
     {
@@ -419,21 +421,17 @@
           "children": [
             {
               "type": "text",
-              "text": "@l10n:carddav.editing"
+              "text": "@l10n:carddav.recover"
             },
             {
               "type": "toggle",
-              "id": "edit",
-              "title": "@l10n:carddav.edit"
+              "id": "editName",
+              "title": "@l10n:carddav.rename"
             },
             {
               "type": "form",
-              "visibleWhen": "edit",
+              "visibleWhen": "editName",
               "children": [
-                {
-                  "type": "text",
-                  "text": "@l10n:carddav.recover"
-                },
                 {
                   "type": "input",
                   "id": "newName",
@@ -444,7 +442,18 @@
                   "type": "button",
                   "action": "rename",
                   "title": "@l10n:carddav.rename"
-                },
+                }
+              ]
+            },
+            {
+              "type": "toggle",
+              "id": "editOrganization",
+              "title": "@l10n:carddav.reorganize"
+            },
+            {
+              "type": "form",
+              "visibleWhen": "editOrganization",
+              "children": [
                 {
                   "type": "input",
                   "id": "newOrganization",
@@ -455,7 +464,22 @@
                   "type": "button",
                   "action": "reorganize",
                   "title": "@l10n:carddav.reorganize"
-                },
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:carddav.editing"
+            },
+            {
+              "type": "toggle",
+              "id": "editValue",
+              "title": "@l10n:carddav.edit"
+            },
+            {
+              "type": "form",
+              "visibleWhen": "editValue",
+              "children": [
                 {
                   "type": "text",
                   "text": "@l10n:carddav.multi"

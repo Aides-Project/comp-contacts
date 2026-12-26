@@ -145,3 +145,20 @@ test('Read-only rows hide all edits. Every update pins one observed row, field a
     assert.deepEqual(results.map(n => n.fields),[['verified']])
   }
 })
+
+test('Opening a field editor never asks for the other fields or sends their drafts', () => {
+  for (const [id,action,expected] of [
+    ['editName','rename',['newName']],
+    ['editOrganization','reorganize',['newOrganization']],
+    ['editValue','change',['index','mode','previous','value']]
+  ]) {
+    const section = rows.find(n => n.visibleWhen === id)
+    assert.equal(page.state[id],false)
+    assert.ok(rows.some(n => n.type === 'toggle' && n.id === id))
+    assert.deepEqual(section.children.filter(n => n.id).map(n => n.id).sort(),expected)
+    assert.deepEqual(section.children.filter(n => n.action).map(n => n.action),[action])
+    const stateFields = Object.values(actions[action].input)
+      .filter(v => typeof v === 'string' && v.startsWith('$state.') && v !== '$state.resource')
+    assert.deepEqual(stateFields.sort(),expected.map(key => '$state.' + key))
+  }
+})
