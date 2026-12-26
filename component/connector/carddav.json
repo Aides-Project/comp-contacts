@@ -121,7 +121,7 @@
       "aliases": [
         "核对 Nextcloud 姓名和组织"
       ],
-      "description": "Use a local model only. Show the selected book’s matching names and organizations. Ask before continuing with next. Stop at -1. Never infer an identity, forward results or fetch details.",
+      "description": "Use an authorized local model only. Search by name or organization. For private or ambiguous values, use the native page. Show the selected book’s matching names and organizations. Ask before continuing with next. Stop at -1. Never infer an identity, forward results or fetch details.",
       "input": {
         "type": "object",
         "properties": {
@@ -305,7 +305,7 @@
       "aliases": [
         "查看邮箱地址"
       ],
-      "description": "Only for the selected version. Choose a labeled address explicitly. No handoff.",
+      "description": "Only for the selected version. Choose one labeled address. Only the native page may request a fresh check for a local draft or invitation preview. No sending.",
       "input": {
         "type": "object",
         "properties": {

@@ -26,6 +26,43 @@
       "requires": [
         "connector:contacts"
       ]
+    },
+    {
+      "id": "carddav",
+      "name": "Nextcloud Contacts",
+      "entry": "views/carddav.json",
+      "requires": [
+        "connector:carddav"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "cardstatus",
+      "name": "Nextcloud contact sync",
+      "entry": "widgets/cardstatus.json",
+      "requires": [
+        "connector:carddav"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "carddav",
+      "name": "Find Nextcloud contacts",
+      "description": "Find matching names and organizations in one Nextcloud address book using an approved local model. Choose private details in Contacts.",
+      "entry": "skills/carddav/SKILL.md",
+      "requires": [
+        "connector:carddav"
+      ],
+      "aliases": [
+        "Nextcloud contact search",
+        "查找 Nextcloud 联系人"
+      ],
+      "examples": [
+        "Which organizations are listed for Alex in my Nextcloud address book?",
+        "我的 Nextcloud 通讯录里，名叫 Alex 的联系人分别属于哪些组织？"
+      ]
     }
   ]
 }

@@ -17,7 +17,10 @@ const draft = {...names,...state('phone','email')}
 
 test('The View never reads on open and keeps all record handles transient', () => {
   assert.equal(page.presentationVersion, 4)
-  assert.deepEqual(manifest.views, [{id:'contacts',name:'Contacts',entry:'views/contacts.json',requires:['connector:contacts']}])
+  assert.deepEqual(manifest.views, [
+    {id:'contacts',name:'Contacts',entry:'views/contacts.json',requires:['connector:contacts']},
+    {id:'carddav',name:'Nextcloud Contacts',entry:'views/carddav.json',requires:['connector:carddav']}
+  ])
   assert.deepEqual(page.dataSources, [])
   assert.equal(page.configuration, undefined)
   assert.equal(page.refresh, undefined)
@@ -94,7 +97,8 @@ test('The verified bilingual ZIP contains only declarations and supports a parti
   assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1,service:1,sync:1,ecosystemServices:2,serviceGroups:1})
   assert.deepEqual(info.chatPages,['views/contacts.json'])
   assert.deepEqual(run(['validate']).files.sort(),[
-    'component.json','connector/carddav.json','connector/contacts.json','locales/en.json','locales/zh-Hans.json','views/contacts.json'
+    'component.json','connector/carddav.json','connector/contacts.json','locales/en.json','locales/zh-Hans.json',
+    'skills/carddav/SKILL.md','views/carddav.json','views/contacts.json','widgets/cardstatus.json'
   ])
   assert.equal(en['component.name'],manifest.name)
   assert.equal(en['component.description'],manifest.description)
