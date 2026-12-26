@@ -137,10 +137,9 @@ book and operations. Files and calendars require separate authorization.
 
 ## Development
 
-Use Node.js 24.12 or later. For this local candidate set `AIDES_COMPONENT_CLI`
-to `cli/index.mts` in a reviewed components checkout with service groups v1. Keep existing
-CI pins until compatible public tools are available. For the released
-baseline use the pinned CLI. Run the checks below from the repository root.
+Use Node.js 24.12 or later. Set `AIDES_COMPONENT_CLI` to the absolute path of
+`cli/index.mts` in the [pinned components checkout](.github/workflows/check.yml)
+with service groups v1 support. Run the checks below from the repository root.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

@@ -1,6 +1,6 @@
 # Contacts development
 
-- Read the manifest, connector, View, changelog, tests and the Apple action matrix from the tools commit pinned in the workflow. Keep both workflows pinned to the same reviewed commit. Use Node.js 24 and run all README checks.
+- Read the manifest, connector, View, changelog, tests and the Apple action matrix from the tools commit pinned in the workflow. Pin all four references in check.yml, release.yml and showcase.yml to the same reviewed commit. Use Node.js 24 and run all README checks.
 - Keep runtime declarations under component/. Use only the supported host v1 apple.contacts actions and closed field shapes. Search rows and receipts must exclude phone numbers, email addresses and notes. Never include scripts, datasets, private records, secrets, real device identifiers or automatic reads.
 - Exercise explicit source and record selection, duplicate review, revocation, stale selection, interrupted writes and handoff denial with synthetic records in an isolated workspace. Never choose among matches automatically. Never retry an unknown mutation. Keep approval, reference verification, receipts and any onward transfer in the trusted host.
 - Maintain English defaults and Simplified Chinese messages together. Test partial translations and check that changing languages does not read or modify contacts. Preserve the native selection contract and keep opaque state out of settings and logs.
