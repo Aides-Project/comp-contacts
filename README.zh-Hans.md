@@ -41,7 +41,7 @@
 
 ## 使用要求 {#requirements}
 
-需要 Aides 0.8.3 或更高版本，客户端和工作区服务器都需支持 Apple 宿主能力 v1 和聊天摘要 v1。每个 Mac 连接只使用一台 Mac 上的一本通讯录。如果 Mac 已锁定或离线，请在原设备恢复访问。记录有变动时先刷新再编辑。如果保存中断，请先检查通讯录和 Aides 的操作回执，再决定是否重新操作。
+需要 Aides 0.8.6 或更高版本，客户端和工作区服务器都需支持 Apple 宿主能力 v1 和聊天摘要 v1。每个 Mac 连接只使用一台 Mac 上的一本通讯录。如果 Mac 已锁定或离线，请在原设备恢复访问。记录有变动时先刷新再编辑。如果保存中断，请先检查通讯录和 Aides 的操作回执，再决定是否重新操作。
 
 此包还需要客户端和工作区主机支持服务组 v1、生态服务 v2、服务 v1 和同步 v1。Mac 与 Nextcloud 可分别连接。Nextcloud 需要可访问且证书可信的 HTTPS 实例、登录流程 v2、CardDAV 和可读取的通讯录。托管费及访问限制取决于服务商。写入要求通讯录可写且支持条件 PUT。[系统通讯录](https://docs.nextcloud.com/server/stable/admin_manual/groupware/contacts.html)始终只读。若名片字段有歧义或缺少强版本标记，请回到 Nextcloud 编辑。
 

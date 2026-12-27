@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/carddav.json' with {type:'json'}
+import connector from '../component/connectors/carddav.json' with {type:'json'}
 import cases from './fixtures/carddav.json' with {type:'json'}
 import {project} from './tools.mjs'
 

@@ -97,7 +97,7 @@ test('The verified bilingual ZIP contains only declarations and supports a parti
   assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1,service:1,sync:1,ecosystemServices:2,serviceGroups:1})
   assert.deepEqual(info.chatPages,['views/contacts.json'])
   assert.deepEqual(run(['validate']).files.sort(),[
-    'component.json','connector/carddav.json','connector/contacts.json','locales/en.json','locales/zh-Hans.json',
+    'component.json','connectors/carddav.json','connectors/contacts.json','locales/en.json','locales/zh-Hans.json',
     'skills/carddav/SKILL.md','views/carddav.json','views/contacts.json','widgets/cardstatus.json'
   ])
   assert.equal(en['component.name'],manifest.name)

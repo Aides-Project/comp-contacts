@@ -72,7 +72,7 @@ Add **Nextcloud contact sync** to the area and select the address book authorize
 
 ## Requirements
 
-Use Aides 0.8.3 or later with Apple host capability version 1 and chat
+Use Aides 0.8.6 or later with Apple host capability version 1 and chat
 summary version 1 on both client and server. Each Mac connection targets one Mac
 and one Contacts source. If the Mac is locked or offline, restore access on that same Mac. Refresh stale
 records before editing. After an interrupted save, check the address book and

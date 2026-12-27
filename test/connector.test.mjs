@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import component from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/contacts.json' with {type:'json'}
+import connector from '../component/connectors/contacts.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 import { cli, project } from './tools.mjs'
 
@@ -16,7 +16,7 @@ test('Contacts uses exactly the five typed Apple actions under one grant', () =>
   const routes = matrix.filter(route => route.profile === 'apple.contacts')
   assert.equal(routes.length, 5)
   assert.equal(component.id, 'contacts')
-  assert.equal(component.minAidesVersion, '0.8.3')
+  assert.equal(component.minAidesVersion, '0.8.6')
   assert.deepEqual(connector.resources, resource)
   assert.deepEqual(Object.keys(connector).sort(), ['operations','resources'])
   assert.deepEqual(Object.keys(operations).sort(), ['create','duplicates','get','search','update'])
@@ -69,10 +69,10 @@ test('Reject broader callers, device overrides, missing effects and old hosts at
     const copy = structuredClone(connector)
     change(Object.fromEntries(copy.operations.map(op => [op.id, op])))
     writeFileSync(path, JSON.stringify(copy))
-    assert.match(run(['package'], 1).field, /^connector\/contacts.json#\/operations\//)
+    assert.match(run(['package'], 1).field, /^connectors\/contacts.json#\/operations\//)
   }
   writeFileSync(path, JSON.stringify(connector))
-  for (const minAidesVersion of ['0.8.0','0.8.1','0.8.2']) {
+  for (const minAidesVersion of ['0.8.0','0.8.1','0.8.2','0.8.3','0.8.4','0.8.5']) {
     writeFileSync(join(dir,'component/component.json'), JSON.stringify({...component, minAidesVersion}))
     assert.equal(run(['package'], 1).code, 'version')
   }

@@ -3,19 +3,19 @@
   "id": "contacts",
   "name": "Contacts",
   "version": "1.2.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find and edit contacts in a selected Mac or Nextcloud address book. Review matches before creating a separate contact.",
   "license": "MIT",
   "connectors": [
     {
       "id": "contacts",
       "name": "Mac Contacts",
-      "entry": "connector/contacts.json"
+      "entry": "connectors/contacts.json"
     },
     {
       "id": "carddav",
       "name": "Nextcloud CardDAV",
-      "entry": "connector/carddav.json"
+      "entry": "connectors/carddav.json"
     }
   ],
   "views": [

@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import {readFileSync, writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/carddav.json' with {type:'json'}
+import connector from '../component/connectors/carddav.json' with {type:'json'}
 import fixtures from './fixtures/carddav.json' with {type:'json'}
 import {project} from './tools.mjs'
 

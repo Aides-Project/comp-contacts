@@ -8,8 +8,8 @@ import widget from '../component/widgets/cardstatus.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import {project} from './tools.mjs'
-import card from '../component/connector/carddav.json' with {type:'json'}
-import mac from '../component/connector/contacts.json' with {type:'json'}
+import card from '../component/connectors/carddav.json' with {type:'json'}
+import mac from '../component/connectors/contacts.json' with {type:'json'}
 import fixtures from './fixtures/widget-carddav.json' with {type:'json'}
 
 const runtime = new URL('../component/', import.meta.url)
