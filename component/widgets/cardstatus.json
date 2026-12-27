@@ -1,5 +1,20 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {"maxRows": 1},
+      "medium": {"maxRows": 3},
+      "large": {"maxRows": 6}
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:cardstatus.time", "value": "@l10n:cardstatus.sample.time"},
+        {"title": "@l10n:cardstatus.stale", "value": "@l10n:cardstatus.sample.stale"}
+      ]
+    }
+  },
   "title": "@l10n:widget.cardstatus.name",
   "target": "carddav",
   "accessibility": "@l10n:cardstatus.access",

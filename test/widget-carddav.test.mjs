@@ -78,6 +78,24 @@ test('Only the last local sync time and stale flag are displayed, with no row on
   }
 })
 
+test('Gallery previews show one synthetic sync result in three sizes without reading a book', () => {
+  assert.equal(widget.size, 'medium')
+  const {version,variants,sample} = widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  const [{columns}] = widget.layout
+  assert.deepEqual(sample.rows, [
+    {title:columns.time.label,value:'@l10n:cardstatus.sample.time'},
+    {title:columns.stale.label,value:'@l10n:cardstatus.sample.stale'}
+  ])
+  for (const [locale,time,stale] of [[en,'Today 09:40','No'],[zh,'今天 09:40','否']]) {
+    for (const [size,{maxRows}] of Object.entries(variants)) {
+      const values = sample.rows.slice(0,maxRows).map(row => locale[row.value.slice('@l10n:'.length)])
+      assert.deepEqual(values,size === 'small' ? [time] : [time,stale])
+    }
+  }
+})
+
 test('Compiler rejects attempts to refresh, look up a person, or expose extra fields', t => {
   const {dir,run} = project(t,runtime)
   const path = join(dir,'component/widgets/cardstatus.json')
@@ -88,11 +106,21 @@ test('Compiler rejects attempts to refresh, look up a person, or expose extra fi
     w => w.layout[0].fields.push('name'),
     w => w.layout[0].fields.push('phone'),
     w => w.layout[0].fields.push('email'),
-    w => w.layout[0].fields.push('count')
+    w => w.layout[0].fields.push('count'),
+    w => w.widgetPresentation.sample.rows[0].operation = 'refresh',
+    w => delete w.widgetPresentation.variants.small
   ]) {
     const copy = structuredClone(widget)
     change(copy)
     writeFileSync(path, JSON.stringify(copy))
     assert.match(run(['package'],1).field, /^widgets\/cardstatus\.json#\//)
   }
+})
+
+test('Preview values cannot read the configured address book', t => {
+  const {dir,run} = project(t,runtime)
+  const copy = structuredClone(widget)
+  copy.widgetPresentation.sample.rows[0].value = '$state.resource'
+  writeFileSync(join(dir,'component/widgets/cardstatus.json'),JSON.stringify(copy))
+  assert.equal(run(['package'],1).field,'widgets/cardstatus.json/widgetPresentation/sample/rows/0/value')
 })

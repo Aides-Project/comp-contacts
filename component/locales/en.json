@@ -85,6 +85,8 @@
   "cardstatus.book": "Address book",
   "cardstatus.check": "Read saved sync status",
   "cardstatus.time": "Last sync",
+  "cardstatus.sample.time": "Today 09:40",
+  "cardstatus.sample.stale": "No",
   "cardstatus.stale": "Out of date?",
   "skill.carddav.name": "Find Nextcloud contacts",
   "skill.carddav.description": "Find matching names and organizations in one Nextcloud address book using an approved local model. Choose private details in Contacts."

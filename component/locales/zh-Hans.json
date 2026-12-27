@@ -85,6 +85,8 @@
   "cardstatus.book": "通讯录",
   "cardstatus.check": "读取已保存的同步状态",
   "cardstatus.time": "上次同步",
+  "cardstatus.sample.time": "今天 09:40",
+  "cardstatus.sample.stale": "否",
   "cardstatus.stale": "已过期？",
   "skill.carddav.name": "查找 Nextcloud 联系人",
   "skill.carddav.description": "用获准的本地模型在一本 Nextcloud 通讯录中核对姓名和组织。请在通讯录中另选要查看的私密字段。"

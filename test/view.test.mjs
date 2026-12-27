@@ -94,7 +94,7 @@ test('The host can re-read one address page for handoff. The package has no send
 test('The verified bilingual ZIP contains only declarations and supports a partial third language', t => {
   const {dir,run} = project(t,runtime)
   const info = run(['inspect'])
-  assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1,service:1,sync:1,ecosystemServices:2,serviceGroups:1})
+  assert.deepEqual(info.hostRequirements,{apple:1,chatSummary:1,service:1,sync:1,ecosystemServices:2,serviceGroups:1,widgetPresentation:1})
   assert.deepEqual(info.chatPages,['views/contacts.json'])
   assert.deepEqual(run(['validate']).files.sort(),[
     'component.json','connectors/carddav.json','connectors/contacts.json','locales/en.json','locales/zh-Hans.json',

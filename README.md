@@ -68,6 +68,8 @@ separately** to keep existing records intact. Check again after editing the draf
 
 **Find Nextcloud contacts.** Ask “Which organizations are listed for Alex in my Nextcloud address book?” With display and local model access plus `card.read` and `card.agent`, the skill lists up to eight matching names and organizations at a time. Ask again for the next page. For a phone number or email address, open **Nextcloud Contacts** and select the person and field. Each field needs separate permission. Only the native page can offer a handoff. Choose a single email address and a destination in the same non-project Area, then approve a fresh check. A new local draft also needs storage permission for this book and a separate approval. An Apple Calendar invitation preview needs a Mac with calendar creation access. Neither path sends anything.
 
+In **Edit widgets**, preview **Nextcloud contact sync** in three sizes. The small example shows a sync time. Medium and large also show whether the result is out of date. The preview uses sample values and never connects to your address book.
+
 Add **Nextcloud contact sync** to the area and select the address book authorized for that connection. The card shows the last sync in local time and whether that result is out of date. Opening or reloading the card checks a saved result only. It does not fetch contacts or start a sync. If no time appears, check the selected book, display permission, and the separately approved sync rule with storage and background access.
 
 ## Requirements
@@ -138,8 +140,9 @@ book and operations. Files and calendars require separate authorization.
 ## Development
 
 Use Node.js 24.12 or later. Set `AIDES_COMPONENT_CLI` to the absolute path of
-`cli/index.mts` in the [pinned components checkout](.github/workflows/check.yml)
-with service groups v1 support. Run the checks below from the repository root.
+`cli/index.mts` in a components checkout supporting `connectors/` and widget
+presentation v1. Check the [workflow pin](.github/workflows/check.yml) for
+both features before release. Run the checks below from the repository root.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Preview the sync time and freshness of a sample Nextcloud address book in three widget sizes. Previewing never reads contacts or starts a sync.
+
+### Upgrade
+
+- Requires Aides 0.8.6 or later. Existing permissions and address book selections stay in place.
+
 ## 1.2.0
 
 ### Added
